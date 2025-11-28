@@ -23,7 +23,7 @@
           },
           "leading_diamond": "<#ff70a6> \ue200 </>",
           "template": "{{ .UserName }} <#ffffff>on</>",
-          "foreground": "#ffbebc",
+          "foreground": "#bc93ff",
           "type": "session",
           "style": "diamond"
         },
@@ -44,7 +44,7 @@
             "fetch_worktree_count": true
           },
           "template": " {{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ",
-          "foreground": "#ee79d1",
+          "foreground": "#ee8e79",
           "type": "git",
           "style": "diamond"
         }
@@ -97,24 +97,22 @@
             "home_icon": "home",
             "style": "agnoster_full"
           },
-          "leading_diamond": "<#00c7fc> \ue285 </><#ffafd2>{</>",
-          "trailing_diamond": "<#ffafd2>}</>",
+          "leading_diamond": "<#00c7fc> \ue285 </><#FEF5ED>{</>",
+          "trailing_diamond": "<#FEF5ED>}</>",
           "template": " \ue5ff {{ .Path }} ",
-          "foreground": "#ffafd2",
+          "foreground": "#FEF5ED",
           "type": "path",
           "style": "diamond"
         },
         {
           "type": "python",
           "style": "powerline",
-          "powerline_symbol": "",
-          "foreground": "#bc93ff",
-          "display": {
-            "env": [
-              "VIRTUAL_ENV"
-            ]
+          "foreground": "#13ffe3",
+          "properties": {
+            "fetch_version": true,
+            "folder_name_fallback": false
           },
-          "template": " ( {{ .Venv }} :: {{ .Full }} )"
+          "template": "{{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }} [{{ .Venv }}]{{ end }}  v[{{ .Full }}]{{ end }}"
         },
         {
           "properties": {
